@@ -31,20 +31,20 @@ priv enum State {
 /// call raises the same error again. Events before a syntax error are returned
 /// first. When the source raises, the events of the token group being scanned
 /// may be lost. After a cancellation, later calls raise `Interrupted`.
-pub struct Parser {
-  priv lexbuf : @lexbuf.AsyncLexbuf
-  priv max_depth : Int32
-  priv max_string_length : Int32
-  priv multiple_values : Bool
-  priv stack : Array[Bool]
-  priv mut state : State
-  priv pending : Array[Event]
-  priv mut pending_head : Int32
-  priv mut offset : Int32
-  priv mut line : Int32
-  priv mut line_start : Int32
-  priv mut need_separator : Bool
-  priv mut error : Error?
+struct Parser {
+  lexbuf : @lexbuf.AsyncLexbuf
+  max_depth : Int32
+  max_string_length : Int32
+  multiple_values : Bool
+  stack : Array[Bool]
+  mut state : State
+  pending : Array[Event]
+  mut pending_head : Int32
+  mut offset : Int32
+  mut line : Int32
+  mut line_start : Int32
+  mut need_separator : Bool
+  mut error : Error?
 }
 
 ///|
