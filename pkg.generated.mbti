@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/ajson"
 
 import {
@@ -33,9 +33,7 @@ pub(all) enum Event {
   Value(@json.Json)
 }
 
-pub struct Parser {
-  // private fields
-}
+type Parser
 pub fn Parser::depth(Self) -> Int32
 pub async fn Parser::each_value(Self, async (@json.Json) -> Unit) -> Unit
 pub fn[R : @io.TextReader] Parser::from_reader(R, max_depth? : Int32, max_string_length? : Int32, multiple_values? : Bool) -> Self
