@@ -328,9 +328,7 @@ async test "error positions" {
 
 ///|
 async test "events before an error are returned first" {
-  let p = @ajson.Parser::new(
-    @lexbuf.AsyncLexbuf::from_fn(chunks(["{\"a\": tru}"])),
-  )
+  let p = @ajson.Parser(@lexbuf.AsyncLexbuf::from_fn(chunks(["{\"a\": tru}"])))
   debug_inspect(p.next_event(), content="Some(StartObject)")
   debug_inspect(p.next_event(), content="Some(Key(\"a\"))")
   let e1 = try p.next_event() catch {
@@ -407,7 +405,7 @@ async fn values(
   input : String,
   max_string_length? : Int32,
 ) -> Result[Array[Json], Error] {
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(chunks([input])),
     multiple_values=true,
     max_string_length?,
@@ -505,7 +503,7 @@ async test "multiple values split at every boundary" {
     let left = input.exact_view(end=i).to_owned()
     let right = input.exact_view(start=i).to_owned()
     for limit in [None, Some(1000)] {
-      let p = @ajson.Parser::new(
+      let p = @ajson.Parser(
         @lexbuf.AsyncLexbuf::from_fn(chunks([left, right])),
         multiple_values=true,
         max_string_length?=limit,
@@ -583,7 +581,7 @@ async test "string length limit" {
 
 ///|
 async test "next_member and next_value inside containers" {
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(
       chunks(["{\"items\": [1, {\"x\": 2}, [3]], \"name\": \"n\"}"]),
     ),
@@ -620,7 +618,7 @@ suberror SourceFailed
 ///|
 async test "errors from the source are kept" {
   let mut calls = 0
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(() => {
       calls += 1
       if calls == 1 {
@@ -657,7 +655,7 @@ async test "a missing separator is reported at the next value" {
 
 ///|
 async test "skip_value" {
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(
       chunks(["[1, {\"a\": [2, {\"b\": 3}]}, [], \"s\"] [4]"]),
     ),
@@ -676,7 +674,7 @@ async test "skip_value" {
 
 ///|
 async test "a cancelled read leaves the parser interrupted" {
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(() => {
       @async.sleep(10000)
       Some("[]")
@@ -696,7 +694,7 @@ async test "a cancelled read leaves the parser interrupted" {
 async test "a cancelled read drops queued events" {
   let parts = ["{\"a\" "]
   let mut i = 0
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(() => {
       if i < parts.length() {
         i += 1

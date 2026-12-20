@@ -27,7 +27,7 @@ supports).
 async test "read an array of objects in chunks" {
   let parts = ["[{\"name\": \"a\", \"n\": 1}, {\"na", "me\": \"b\", \"n\": 2}]"]
   let mut i = 0
-  let parser = @ajson.Parser::new(
+  let parser = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(() => {
       if i < parts.length() {
         i += 1
@@ -68,7 +68,7 @@ moon build --target native --release
 ## API
 
 ```moonbit nocheck
-Parser::new(lexbuf : @lexbuf.AsyncLexbuf, max_depth? : Int = 1024,
+Parser(lexbuf : @lexbuf.AsyncLexbuf, max_depth? : Int = 1024,
             max_string_length? : Int, multiple_values? : Bool = false) -> Parser
 Parser::from_reader[R : @io.TextReader](reader : R, ...same options) -> Parser
 

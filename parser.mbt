@@ -61,7 +61,7 @@ struct Parser {
 ///   as newline-delimited JSON or concatenated documents, separated by optional
 ///   whitespace; a top-level number, `true`, `false` or `null` must be followed
 ///   by whitespace or the end of input. The default expects exactly one value.
-pub fn Parser::new(
+pub fn Parser::Parser(
   lexbuf : @lexbuf.AsyncLexbuf,
   max_depth~ : Int32 = 1024,
   max_string_length? : Int32,
@@ -96,7 +96,7 @@ pub fn[R : @io.TextReader] Parser::from_reader(
   max_string_length? : Int32,
   multiple_values~ : Bool = false,
 ) -> Parser {
-  Parser::new(
+  Parser(
     @lexbuf.AsyncLexbuf::from_fn(() => reader.read()),
     max_depth~,
     max_string_length?,
