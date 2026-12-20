@@ -40,7 +40,7 @@ async fn parse_parts(
   max_string_length? : Int32,
   max_depth~ : Int32 = 1024,
 ) -> Result[Json, Error] {
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(chunks(parts)),
     max_string_length?,
     max_depth~,
@@ -148,7 +148,7 @@ async fn events(
   multiple_values~ : Bool = false,
   max_string_length? : Int32,
 ) -> Result[Array[@ajson.Event], Error] {
-  let p = @ajson.Parser::new(
+  let p = @ajson.Parser(
     @lexbuf.AsyncLexbuf::from_fn(chunks([input])),
     multiple_values~,
     max_string_length?,

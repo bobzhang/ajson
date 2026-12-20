@@ -34,10 +34,10 @@ pub(all) enum Event {
 }
 
 type Parser
+pub fn Parser::Parser(@lexbuf.AsyncLexbuf, max_depth? : Int32, max_string_length? : Int32, multiple_values? : Bool) -> Self
 pub fn Parser::depth(Self) -> Int32
 pub async fn Parser::each_value(Self, async (@json.Json) -> Unit) -> Unit
 pub fn[R : @io.TextReader] Parser::from_reader(R, max_depth? : Int32, max_string_length? : Int32, multiple_values? : Bool) -> Self
-pub fn Parser::new(@lexbuf.AsyncLexbuf, max_depth? : Int32, max_string_length? : Int32, multiple_values? : Bool) -> Self
 pub async fn Parser::next_event(Self) -> Event?
 pub async fn Parser::next_member(Self) -> (String, @json.Json)?
 pub async fn Parser::next_value(Self) -> @json.Json?

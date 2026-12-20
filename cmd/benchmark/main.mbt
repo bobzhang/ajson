@@ -58,7 +58,7 @@ async fn run() -> Unit {
 
   // Check the results once, outside the timed runs.
   for limit in [None, Some(1 << 20)] {
-    let p = @ajson.Parser::new(chunked(doc, 65536), max_string_length?=limit)
+    let p = @ajson.Parser(chunked(doc, 65536), max_string_length?=limit)
     guard p.next_value() is Some(v) && v == expected else {
       fail("ajson and @json.parse disagree")
     }
@@ -76,7 +76,7 @@ async fn run() -> Unit {
   report(
     "ajson next_value",
     median_ms(runs, () => {
-      let p = @ajson.Parser::new(chunked(doc, 65536))
+      let p = @ajson.Parser(chunked(doc, 65536))
       guard p.next_value() is Some(Array(a)) else { panic() }
       sink += a.length()
     }),
@@ -84,7 +84,7 @@ async fn run() -> Unit {
   report(
     "ajson events only",
     median_ms(runs, () => {
-      let p = @ajson.Parser::new(chunked(doc, 65536))
+      let p = @ajson.Parser(chunked(doc, 65536))
       while p.next_event() is Some(_) {
         sink += 1
       }
@@ -93,7 +93,7 @@ async fn run() -> Unit {
   report(
     "ajson next_value, max_string_length set",
     median_ms(runs, () => {
-      let p = @ajson.Parser::new(chunked(doc, 65536), max_string_length=1 << 20)
+      let p = @ajson.Parser(chunked(doc, 65536), max_string_length=1 << 20)
       guard p.next_value() is Some(Array(a)) else { panic() }
       sink += a.length()
     }),
